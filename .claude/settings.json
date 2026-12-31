@@ -1,0 +1,11 @@
+{
+  "worktree": { "baseRef": "head" },
+  "permissions": { "allow": ["Bash(al *)"] },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash|Read|Edit|Write", "hooks": [{ "type": "command", "command": "al hook", "timeout": 10 }] }
+    ],
+    "SubagentStart": [{ "hooks": [{ "type": "command", "command": "al hook", "timeout": 10 }] }],
+    "SubagentStop": [{ "hooks": [{ "type": "command", "command": "al hook", "timeout": 30 }] }]
+  }
+}
